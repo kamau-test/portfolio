@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mechanical Engineering Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --bg2: #111111;
+      --bg3: #1a1a1a;
+      --accent: #e8c547;
+      --accent2: #c9a227;
+      --text: #e8e8e8;
+      --muted: #777;
+      --border: #222;
+      --card: #141414;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 5%;
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 3px;
+      color: var(--accent);
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 120px 5% 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        repeating-linear-gradient(0deg, transparent, transparent 59px, #ffffff04 59px, #ffffff04 60px),
+        repeating-linear-gradient(90deg, transparent, transparent 59px, #ffffff04 59px, #ffffff04 60px);
+      pointer-events: none;
+    }
+    .hero-content { position: relative; max-width: 700px; }
+    .hero-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+    }
+    .hero-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      line-height: 0.9;
+      letter-spacing: 2px;
+      color: var(--text);
+      margin-bottom: 1.5rem;
+      opacity: 0; animation: fadeUp 0.8s 0.4s forwards;
+    }
+    .hero-name span { color: var(--accent); }
+    .hero-desc {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: #aaa;
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+      opacity: 0; animation: fadeUp 0.8s 0.6s forwards;
+    }
+    .hero-cta {
+      display: inline-flex; gap: 1rem; flex-wrap: wrap;
+      opacity: 0; animation: fadeUp 0.8s 0.8s forwards;
+    }
+    .btn {
+      padding: 0.75rem 2rem;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: all 0.3s;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #000;
+      border: 2px solid var(--accent);
+    }
+    .btn-primary:hover { background: transparent; color: var(--accent); }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 2px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    .hero-stats {
+      position: absolute; right: 5%; bottom: 80px;
+      display: flex; gap: 3rem;
+      opacity: 0; animation: fadeUp 0.8s 1s forwards;
+    }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 100px 5%; }
+    .section-header { margin-bottom: 60px; }
+    .section-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--accent);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      letter-spacing: 2px;
+      line-height: 1;
+    }
+    .section-line {
+      width: 60px; height: 3px;
+      background: var(--accent);
+      margin-top: 16px;
+    }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--bg2); }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 1px;
+      border: 1px solid var(--border);
+    }
+    .skill-item {
+      padding: 28px 20px;
+      background: var(--card);
+      text-align: center;
+      transition: all 0.3s;
+      border: 1px solid transparent;
+    }
+    .skill-item:hover {
+      background: var(--bg3);
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+    .skill-icon { font-size: 1.8rem; margin-bottom: 10px; }
+    .skill-name {
+      font-size: 0.8rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.3s;
+    }
+    .skill-item:hover .skill-name { color: var(--accent); }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+    .project-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+    .project-img {
+      width: 100%; height: 220px;
+      object-fit: cover;
+      background: var(--bg3);
+      display: block;
+      transition: transform 0.5s;
+    }
+    .project-card:hover .project-img { transform: scale(1.04); }
+    .project-img-wrap { overflow: hidden; }
+    .project-body { padding: 24px; }
+    .project-tools {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      margin-bottom: 12px;
+    }
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      padding: 3px 10px;
+      background: rgba(232,197,71,0.1);
+      color: var(--accent);
+      border-radius: 2px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .project-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+    .project-desc {
+      font-size: 0.88rem;
+      color: #999;
+      line-height: 1.7;
+    }
+
+    /* ── EXPERIENCE ── */
+    #experience { background: var(--bg2); }
+    .timeline { position: relative; padding-left: 40px; }
+    .timeline::before {
+      content: '';
+      position: absolute; left: 8px; top: 8px; bottom: 8px;
+      width: 1px; background: var(--border);
+    }
+    .timeline-item {
+      position: relative;
+      padding-bottom: 48px;
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: all 0.6s;
+    }
+    .timeline-item.visible { opacity: 1; transform: none; }
+    .timeline-dot {
+      position: absolute; left: -36px; top: 6px;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(232,197,71,0.15);
+    }
+    .timeline-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--accent);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .timeline-role {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+    .timeline-company {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .timeline-points { list-style: none; }
+    .timeline-points li {
+      font-size: 0.88rem;
+      color: #aaa;
+      line-height: 1.7;
+      padding-left: 16px;
+      position: relative;
+      margin-bottom: 6px;
+    }
+    .timeline-points li::before {
+      content: '→';
+      position: absolute; left: 0;
+      color: var(--accent);
+    }
+
+    /* ── GALLERY ── */
+    #gallery { background: var(--bg2); }
+    .gallery-filters {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      margin-bottom: 40px;
+    }
+    .filter-btn {
+      padding: 6px 18px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--accent);
+      color: #000;
+      border-color: var(--accent);
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .gallery-item {
+      position: relative;
+      cursor: pointer;
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      transition: all 0.3s;
+      aspect-ratio: 4/3;
+    }
+    .gallery-item:hover { border-color: var(--accent); transform: scale(1.02); }
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s;
+    }
+    .gallery-item:hover img { transform: scale(1.08); }
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,0.7);
+      display: flex; flex-direction: column;
+      justify-content: flex-end;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-overlay-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+      color: #fff;
+    }
+    .gallery-overlay-sub {
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    /* ── LIGHTBOX ── */
+    .lightbox-overlay {
+      display: none;
+      position: fixed; inset: 0; z-index: 9999;
+      background: rgba(0,0,0,0.95);
+      justify-content: center; align-items: center;
+      flex-direction: column;
+      padding: 40px;
+    }
+    .lightbox-overlay.active { display: flex; }
+    .lightbox-overlay img {
+      max-width: 90vw; max-height: 75vh;
+      object-fit: contain;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+    .lightbox-caption {
+      margin-top: 20px; text-align: center;
+    }
+    .lightbox-caption h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem; letter-spacing: 2px;
+    }
+    .lightbox-caption p {
+      font-size: 0.85rem; color: var(--muted); margin-top: 6px;
+    }
+    .lightbox-close {
+      position: fixed; top: 24px; right: 32px;
+      background: none; border: none;
+      color: #fff; font-size: 2rem;
+      cursor: pointer; z-index: 10000;
+      line-height: 1;
+    }
+    .lightbox-close:hover { color: var(--accent); }
+    .lightbox-nav {
+      position: fixed;
+      top: 50%; transform: translateY(-50%);
+      background: rgba(232,197,71,0.15);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-size: 1.5rem;
+      width: 48px; height: 48px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+    }
+    .lightbox-nav:hover { background: rgba(232,197,71,0.3); }
+    #lb-prev { left: 20px; }
+    #lb-next { right: 20px; }
+
+    /* ── CONTACT ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    @media (max-width: 768px) { .contact-grid { grid-template-columns: 1fr; gap: 48px; } }
+    .contact-text p {
+      font-size: 1rem; color: #999; line-height: 1.8;
+      max-width: 400px; margin-bottom: 32px;
+    }
+    .contact-links { display: flex; flex-direction: column; gap: 16px; }
+    .contact-link {
+      display: flex; align-items: center; gap: 16px;
+      padding: 16px 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      text-decoration: none;
+      color: var(--text);
+      transition: all 0.3s;
+    }
+    .contact-link:hover { border-color: var(--accent); color: var(--accent); }
+    .contact-link-icon { font-size: 1.2rem; }
+    .contact-link-label { font-size: 0.8rem; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+    .contact-link-value { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 32px 5%;
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 16px;
+    }
+    footer p { font-size: 0.78rem; color: var(--muted); }
+    footer span { color: var(--accent); }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero-stats { position: static; margin-top: 40px; }
+      #hero { flex-direction: column; }
+      .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">ME.Portfolio</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="about">
+  <div class="hero-bg"></div>
+  <div id="hero" style="padding:0;min-height:100vh;display:flex;align-items:center;position:relative;">
+    <div class="hero-bg"></div>
+    <div class="hero-content" style="padding: 120px 5% 80px;">
+      <p class="hero-tag">// Mechanical Engineering Designer</p>
+      <h1 class="hero-name">Elisha<br><span>Gray</span></h1>
+      <p class="hero-desc">
+        Mechanical Engineering Designer specialising in 3D CAD modelling, FEA simulation, and precision component design. Proficient in Autodesk Inventor, SolidWorks, AutoCAD, and ANSYS — from concept sketches to validated engineering solutions.
+      </p>
+      <div class="hero-cta">
+        <a href="#gallery" class="btn btn-primary">View CAD Work</a>
+        <a href="#contact" class="btn btn-outline">Get In Touch</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">20+</div>
+        <div class="stat-label">CAD Models</div>
+      </div>
+      <div>
+        <div class="stat-num">3</div>
+        <div class="stat-label">CAD Tools</div>
+      </div>
+      <div>
+        <div class="stat-num">FEA</div>
+        <div class="stat-label">Simulation</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header reveal">
+    <p class="section-tag">// 01 — Capabilities</p>
+    <h2 class="section-title">Skills &amp; Tools</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-grid reveal">
+    <div class="skill-item"><div class="skill-icon">🔩</div><div class="skill-name">SolidWorks</div></div>
+    <div class="skill-item"><div class="skill-icon">📐</div><div class="skill-name">Autodesk Inventor</div></div>
+    <div class="skill-item"><div class="skill-icon">✏️</div><div class="skill-name">AutoCAD</div></div>
+    <div class="skill-item"><div class="skill-icon">🔥</div><div class="skill-name">ANSYS</div></div>
+    <div class="skill-item"><div class="skill-icon">⚙️</div><div class="skill-name">FEA</div></div>
+    <div class="skill-item"><div class="skill-icon">🖨️</div><div class="skill-name">3D Printing</div></div>
+    <div class="skill-item"><div class="skill-icon">📏</div><div class="skill-name">GD&amp;T</div></div>
+    <div class="skill-item"><div class="skill-icon">🔬</div><div class="skill-name">Thermal Analysis</div></div>
+    <div class="skill-item"><div class="skill-icon">🏗️</div><div class="skill-name">Assembly Design</div></div>
+    <div class="skill-item"><div class="skill-icon">📊</div><div class="skill-name">Structural Analysis</div></div>
+    <div class="skill-item"><div class="skill-icon">🧪</div><div class="skill-name">Materials Science</div></div>
+    <div class="skill-item"><div class="skill-icon">🔧</div><div class="skill-name">Rapid Prototyping</div></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header reveal">
+    <p class="section-tag">// 02 — Featured Work</p>
+    <h2 class="section-title">Projects</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-img-wrap">
+        <img class="project-img" src="WhatsApp Image 2026-04-30 at 21.51.30.jpeg" alt="Mixer Assembly">
+      </div>
+      <div class="project-body">
+        <div class="project-tools">
+          <span class="tag">SolidWorks</span><span class="tag">Assembly</span>
+        </div>
+        <h3 class="project-title">Industrial Mixer Assembly</h3>
+        <p class="project-desc">Full multi-component assembly of an industrial mixer including tank, impeller, main shaft, flanges, muff coupling, bearings, and fasteners. Mates and motion study configured.</p>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-img-wrap">
+        <img class="project-img" src="WhatsApp Image 2026-04-30 at 20.24.30.jpeg" alt="ANSYS Thermal">
+      </div>
+      <div class="project-body">
+        <div class="project-tools">
+          <span class="tag">ANSYS 2024 R1</span><span class="tag">Thermal FEA</span>
+        </div>
+        <h3 class="project-title">Heat Sink Thermal Analysis</h3>
+        <p class="project-desc">Steady-state thermal simulation of a pin-fin heat sink array. Temperature distribution mapped from 24.98 °C (min) to 70 °C (max) with average of 45.35 °C, validating fin geometry for electronics cooling.</p>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-img-wrap">
+        <img class="project-img" src="WhatsApp Image 2026-04-30 at 21.56.50.jpeg" alt="Structural FEA">
+      </div>
+      <div class="project-body">
+        <div class="project-tools">
+          <span class="tag">ANSYS 2024 R1</span><span class="tag">Structural FEA</span>
+        </div>
+        <h3 class="project-title">Turbine Blade Structural Analysis</h3>
+        <p class="project-desc">Static structural analysis of a turbine/fan blade under rotational velocity and applied force. Total deformation of up to 29.535 mm captured, with maximum principal stress and equivalent stress evaluated.</p>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-img-wrap">
+        <img class="project-img" src="WhatsApp Image 2026-04-30 at 20.09.57 (3).jpeg" alt="Aluminium Frame">
+      </div>
+      <div class="project-body">
+        <div class="project-tools">
+          <span class="tag">SolidWorks</span><span class="tag">6061 Alloy</span>
+        </div>
+        <h3 class="project-title">Aluminium Frame — Modular Panel</h3>
+        <p class="project-desc">Parametric aluminium (6061 alloy) frame with four labelled mounting zones (A1–A4) and recessed fastener pockets. Designed for modular panel systems with swept profiles and filleted transitions.</p>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-img-wrap">
+        <img class="project-img" src="WhatsApp Image 2026-04-30 at 20.09.55.jpeg" alt="Drill Press Vice">
+      </div>
+      <div class="project-body">
+        <div class="project-tools">
+          <span class="tag">Autodesk Inventor</span><span class="tag">Steel, Alloy</span>
+        </div>
+        <h3 class="project-title">Drill Press Vice — Base Component</h3>
+        <p class="project-desc">Precision-machined vice base in alloy steel with T-slots, mounting holes, and guide channels. Part of a full DrillPressVice assembly including movable jaw, side plates, clamp screw, and fasteners.</p>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-img-wrap">
+        <img class="project-img" src="WhatsApp Image 2026-04-30 at 20.03.45.jpeg" alt="Angle Latch">
+      </div>
+      <div class="project-body">
+        <div class="project-tools">
+          <span class="tag">Autodesk Inventor</span><span class="tag">Brass</span>
+        </div>
+        <h3 class="project-title">Angle Latch — Brass Component</h3>
+        <p class="project-desc">Brass angle latch with an elongated slot and circular bore. Designed with four extrusion operations for the body, slot pocket, and mounting hole. Suitable for door/cabinet latching mechanisms.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header reveal">
+    <p class="section-tag">// 03 — Background</p>
+    <h2 class="section-title">Experience</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">2021 — Present</div>
+      <div class="timeline-role">Mechanical Design Engineer</div>
+      <div class="timeline-company">Self Employed / Freelance</div>
+      <ul class="timeline-points">
+        <li>Designed and modelled 20+ mechanical components and assemblies across Autodesk Inventor, SolidWorks, and AutoCAD</li>
+        <li>Conducted FEA simulations in ANSYS for thermal and structural analysis on industrial components</li>
+        <li>Produced detailed 2D engineering drawings with full GD&T annotations</li>
+        <li>Designed multi-component assemblies including industrial mixers, drill press vices, and modular frames</li>
+      </ul>
+    </div>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-header reveal">
+    <p class="section-tag">// 05 — CAD Portfolio</p>
+    <h2 class="section-title">CAD Gallery</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="gallery-filters reveal">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="inventor">Inventor</button>
+    <button class="filter-btn" data-filter="solidworks">SolidWorks</button>
+    <button class="filter-btn" data-filter="autocad">AutoCAD</button>
+    <button class="filter-btn" data-filter="ansys">ANSYS</button>
+  </div>
+  <div class="gallery-grid" id="galleryGrid">
+
+    <!-- INVENTOR -->
+    <div class="gallery-item" data-category="inventor" data-title="Connecting Rod" data-desc="Autodesk Inventor 2026 · Steel · 5 extrusions + mirror operations">
+      <img src="WhatsApp Image 2026-04-30 at 20.03.46.jpeg" alt="Connecting Rod">
+      <div class="gallery-overlay"><div class="gallery-overlay-title">Connecting Rod</div><div class="gallery-overlay-sub">Autodesk Inventor · Steel</div></div>
+    </div>
+    <div class="gallery-item" data-category="inventor" data-title="Angle Slider" data-desc="Autodesk Inventor 2026 · Wedge-shaped slider with angled face, T-slot channel, and two mounting holes">
+      <img src="WhatsApp Image 2026-04-30 at 20.03.48 (1).jpeg" alt="Angle Slider">
+      <div class="gallery-overlay"><div class="gallery-overlay-title">Angle Slider</div><div class="gallery-overlay-sub">Autodesk Inventor · Part</div></div>
+    </div>
+    <div class="gallery-item" data-category="inventor" data-title="Anchor Base" data-desc="Autodesk Inventor 2026 · Dual-post anchor base with circular bores for shaft mounting">
+      <img src="WhatsApp Image 2026-04-30 at 20.03.49.jpeg" alt="Anchor Base">
+      <div class="gallery-overlay"><div class="gallery-overlay-title">Anchor Base</div><div class="gallery-overlay-sub">Autodesk Inventor · Part</div></div>
+    </div>
+    <div class="gallery-item" data-category="inventor" data-title="Angle Latch (Brass)" data-desc="Autodesk Inventor 2026 · Brass, Soft Yellow · Elongated slot and circular bore for latch mechanisms">
+      <img src="WhatsApp Image 2026-04-30 at 20.03.45.jpeg" alt="Angle Latch">
+      <div class="gallery-overlay"><div class="gallery-overlay-title">Angle Latch</div><div class="gallery-overlay-sub">Autodesk Inventor · Brass</div></div>
+    </div>
+    <div class="gallery-item" data-category="inventor" data-title="Part 11 — Mounting Block" data-desc="Autodesk Inventor 2026 · Stepped mounting block with cylindrical boss and central bore">
+      <img src="WhatsApp Image 2026-04-30 at 20.09.55 (3).jpeg" alt="Mounting Block">
+      <div class="gallery-overlay"><div class="gallery-overlay-title">Mounting Block</div><div class="gallery-overlay-sub">Autodesk Inventor · Part</div></div>
+    </div>
+    <div class="gallery-item" data-category="inventor" data-title="U-Bracket" data-desc="Autodesk Inventor 2026 · Arched U-bracket with three counterbored mounting holes">
+      <img src="WhatsApp Image 2026-04-30 at 20.09.56 (2).jpeg" alt="U-Bracket">
+      <div class="gallery-overlay"><div class="gallery-overlay-title">U-Bracket</div><div class="gallery-overlay-sub">Autodesk Inventor · Part</div></div>
+    </div>
+    <div class="gallery-item" data-category="inventor" data-title="Geneva Wheel" data-desc="Autodesk Inventor 2026 · 8-slot Geneva wheel mechanism with central hub and keyway">
+      <img src="WhatsApp Image 2026-04-30 at 20.09.56.jpeg" alt="Geneva Wheel">
+      <div class="gallery-overlay"><div class="gallery-overlay-title">Geneva Wheel</div><div class="gallery-overlay-sub">Autodesk Inventor · Mechanism</div></div>
+    </div>
+    <div class="gallery-item" data-category="inventor" data-title="Drill Press Vice Base" data-desc="Autodesk Inventor 2026 · Steel, Alloy · T-slot vice base, part of full drill press vice assembly">
+      <img src="WhatsApp Image 2026-04-30 at 20.09.55.jpeg" alt="Drill Press Vice Base">
+      <div class="gallery-overlay"><div class="gallery-overlay-title">Drill Press Vice Base</div><div class="gallery-overlay-sub">Autodesk Inventor · Assembly</div></div>
+    </div>
+    <div class="gallery-item" data-category="inventor" data-title="Unbrako Bolt M10" data-desc="Autodesk Inventor 2026 · Steel, Mild · M10 × 1.4 × 24mm Unbrako socket head cap screw with thread and chamfer">
+      <img src="WhatsApp Image 2026-04-30 at 20.09.55 (2).jpeg" alt="Unbrako Bolt">
+      <div class="gallery-overlay"><div class="gallery-overlay-title">Unbrako Bolt M10</div><div class="gallery-overlay-sub">Autodesk Inventor · Fastener</div></div>
+    </div>
+    <div class="gallery-item" data-category="inventor" data-title="Multi-Part View" data-desc="Autodesk Inventor 2026 · Four simultaneous part views: Positioning Stop, Cylinder Support, Swivel Base, Bevel Washer">
+      <img src="WhatsApp Image 2026-04-30 at 20.09.56 (1).jpeg" alt="Multi-Part View">
+      <div class="gallery-overlay"><div class="gallery-overlay-title">Misc Parts</div><div class="gallery-overlay-sub">Positioning Stop · Cylinder Support · Swivel Base · Bevel Washer</div></div>
+    </div>
+
+    <!-- SOLIDWORKS -->
+    <div class="gallery-item" data-category="solidworks" data-title="Industrial Mixer Assembly" data-desc="SolidWorks Premium 2025 SP1.2 · Full assembly with tank, impeller, shaft, flanges, coupling, bearings, bolts and nuts">
+      <img src="WhatsApp Image 2026-04-30 at 21.51.30.jpeg" alt="Mixer Assembly">
+      <div class="gallery-overlay"><div class="gallery-overlay-title">Industrial Mixer</div><div class="gallery-overlay-sub">SolidWorks · Full Assembly</div></div>
+    </div>
+    <div class="gallery-item" data-category="solidworks" data-title="Aluminium Frame — Modular" data-desc="SolidWorks Premium 2025 SP1.2 · 6061 Alloy · Modular aluminium frame with 4 mounting zones (A1–A4)">
+      <img src="WhatsApp Image 2026-04-30 at 20.09.57 (3).jpeg" alt="Aluminium Frame">
+      <div class="gallery-overlay"><div class="gallery-overlay-title">Aluminium Frame</div><div class="gallery-overlay-sub">SolidWorks · 6061 Alloy</div></div>
+    </div>
+    <div class="gallery-item" data-category="solidworks" data-title="FCC Crystal Structure" data-desc="SolidWorks Premium 2025 SP1.2 · Face-centred cubic (FCC) crystal lattice assembly with 14 atom spheres">
+      <img src="WhatsApp Image 2026-04-30 at 20.09.57 (1).jpeg" alt="FCC Crystal">
+      <div class="gallery-overlay"><div class="gallery-overlay-title">FCC Crystal Structure</div><div class="gallery-overlay-sub">SolidWorks · Materials Science</div></div>
+    </div>
+    <div class="gallery-item" data-category="solidworks" data-title="BCC Crystal Structure" data-desc="SolidWorks Premium 2025 SP1.2 · Body-centred cubic (BCC) crystal lattice with central atom and 8 corner atoms">
+      <img src="WhatsApp Image 2026-04-30 at 20.09.57 (2).jpeg" alt="BCC Crystal">
+      <div class="gallery-overlay"><div class="gallery-overlay-title">BCC Crystal Structure</div><div class="gallery-overlay-sub">SolidWorks · Materials Science</div></div>
+    </div>
+    <div class="gallery-item" data-category="solidworks" data-title="Cube Assembly with Hooks" data-desc="SolidWorks Premium 2025 SP1.2 · 6-cube interlocking assembly with hook mating features">
+      <img src="WhatsApp Image 2026-04-30 at 20.09.57.jpeg" alt="Cube Assembly">
+      <div class="gallery-overlay"><div class="gallery-overlay-title">Cube Assembly</div><div class="gallery-overlay-sub">SolidWorks · Mated Assembly</div></div>
+    </div>
+
+    <!-- AUTOCAD -->
+    <div class="gallery-item" data-category="autocad" data-title="Sprocket Gear — 2D Drawing" data-desc="AutoCAD 2026 · ∅4.0000 PCD, R2.1250 tip, ∅0.9400 bore · Gear tooth profile with 5° and 10° pressure angles annotated">
+      <img src="WhatsApp Image 2026-04-30 at 20.09.57 (4).jpeg" alt="Sprocket Gear">
+      <div class="gallery-overlay"><div class="gallery-overlay-title">Spur Gear</div><div class="gallery-overlay-sub">AutoCAD 2026 · 2D Technical Drawing</div></div>
+    </div>
+    <div class="gallery-item" data-category="autocad" data-title="Complex Profile — 2D Drawing" data-desc="AutoCAD 2026 · Compound arc profile with dimensions: 5.000 × 4.000 overall, R1.5000, R1.2500, R0.3800, 30° angle">
+      <img src="WhatsApp Image 2026-04-30 at 20.09.56 (3).jpeg" alt="Complex Profile">
+      <div class="gallery-overlay"><div class="gallery-overlay-title">Complex Arc Profile</div><div class="gallery-overlay-sub">AutoCAD 2026 · 2D Technical Drawing</div></div>
+    </div>
+    <div class="gallery-item" data-category="autocad" data-title="Second Floor Plan" data-desc="AutoCAD 2026 · Dimensioned architectural floor plan with furniture layout, electrical points, and staircase">
+      <img src="WhatsApp Image 2026-04-30 at 20.24.29.jpeg" alt="Floor Plan">
+      <div class="gallery-overlay"><div class="gallery-overlay-title">Second Floor Plan</div><div class="gallery-overlay-sub">AutoCAD 2026 · Architectural Drawing</div></div>
+    </div>
+
+    <!-- ANSYS -->
+    <div class="gallery-item" data-category="ansys" data-title="Heat Sink Thermal — View A" data-desc="ANSYS 2024 R1 · Steady-State Thermal · Min: 24.982 °C · Max: 70 °C · Avg: 45.345 °C · Pin-fin heat sink array">
+      <img src="WhatsApp Image 2026-04-30 at 20.24.30.jpeg" alt="Thermal A">
+      <div class="gallery-overlay"><div class="gallery-overlay-title">Thermal Analysis — View A</div><div class="gallery-overlay-sub">ANSYS · Steady-State Thermal</div></div>
+    </div>
+    <div class="gallery-item" data-category="ansys" data-title="Heat Sink Thermal — View B" data-desc="ANSYS 2024 R1 · Steady-State Thermal · Min: 25 °C · Max: 70 °C · Avg: 59.113 °C · Higher mesh density configuration">
+      <img src="WhatsApp Image 2026-04-30 at 20.24.32.jpeg" alt="Thermal B">
+      <div class="gallery-overlay"><div class="gallery-overlay-title">Thermal Analysis — View B</div><div class="gallery-overlay-sub">ANSYS · Steady-State Thermal</div></div>
+    </div>
+    <div class="gallery-item" data-category="ansys" data-title="Turbine Blade — Deformation (Mesh)" data-desc="ANSYS 2024 R1 · Static Structural · Max deformation: 29.535 mm · Mesh view with rotational velocity and force loads">
+      <img src="WhatsApp Image 2026-04-30 at 20.24.26.jpeg" alt="Structural Mesh">
+      <div class="gallery-overlay"><div class="gallery-overlay-title">Turbine Blade — Mesh</div><div class="gallery-overlay-sub">ANSYS · Static Structural</div></div>
+    </div>
+    <div class="gallery-item" data-category="ansys" data-title="Turbine Blade — Deformation (Smooth)" data-desc="ANSYS 2024 R1 · Static Structural · Smooth shaded deformation contour · Max: 29.535 mm at blade tip">
+      <img src="WhatsApp Image 2026-04-30 at 21.56.50.jpeg" alt="Structural Smooth">
+      <div class="gallery-overlay"><div class="gallery-overlay-title">Turbine Blade — Smooth</div><div class="gallery-overlay-sub">ANSYS · Static Structural</div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header reveal">
+    <p class="section-tag">// 06 — Let's Talk</p>
+    <h2 class="section-title">Contact</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-text reveal">
+      <p>Open to design roles, freelance projects, and engineering collaborations. Let's build something precise.</p>
+      <a href="mailto:eagray001@gmail.com" class="btn btn-primary">Send Email</a>
+    </div>
+    <div class="contact-links reveal">
+      <a href="mailto:eagray001@gmail.com" class="contact-link">
+        <span class="contact-link-icon">✉️</span>
+        <div>
+          <div class="contact-link-label">Email</div>
+          <div class="contact-link-value">eagray001@gmail.com</div>
+        </div>
+      </a>
+      <a href="https://linkedin.com/in/yourprofile" target="_blank" class="contact-link">
+        <span class="contact-link-icon">🔗</span>
+        <div>
+          <div class="contact-link-label">LinkedIn</div>
+          <div class="contact-link-value">https://www.linkedin.com/in/elisha-gray-9b8136407/</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <span>Elisha Gray</span> — Mechanical Engineering Designer</p>
+  <p style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;">Inventor · SolidWorks · AutoCAD · ANSYS</p>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox-overlay" id="lightbox">
+  <button class="lightbox-close" id="lbClose">✕</button>
+  <button class="lightbox-nav" id="lb-prev">‹</button>
+  <img id="lbImg" src="" alt="">
+  <div class="lightbox-caption">
+    <h3 id="lbTitle"></h3>
+    <p id="lbDesc"></p>
+  </div>
+  <button class="lightbox-nav" id="lb-next">›</button>
+</div>
+
+<script>
+  // ── Scroll Reveal ──
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Timeline reveal
+  const timelineItems = document.querySelectorAll('.timeline-item');
+  const tlObserver = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), i * 150); } });
+  }, { threshold: 0.1 });
+  timelineItems.forEach(t => tlObserver.observe(t));
+
+  // ── Gallery Filter ──
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const galleryItems = document.querySelectorAll('.gallery-item');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      galleryItems.forEach(item => {
+        const show = filter === 'all' || item.dataset.category === filter;
+        item.style.display = show ? 'block' : 'none';
+      });
+    });
+  });
+
+  // ── Lightbox ──
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbTitle = document.getElementById('lbTitle');
+  const lbDesc = document.getElementById('lbDesc');
+  let currentIdx = 0;
+  let visibleItems = [];
+
+  function openLightbox(idx) {
+    visibleItems = [...galleryItems].filter(i => i.style.display !== 'none');
+    currentIdx = idx;
+    const item = visibleItems[currentIdx];
+    lbImg.src = item.querySelector('img').src;
+    lbTitle.textContent = item.dataset.title;
+    lbDesc.textContent = item.dataset.desc;
+    lb.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  galleryItems.forEach((item, i) => {
+    item.addEventListener('click', () => {
+      visibleItems = [...galleryItems].filter(it => it.style.display !== 'none');
+      const vIdx = visibleItems.indexOf(item);
+      openLightbox(vIdx);
+    });
+  });
+
+  document.getElementById('lbClose').addEventListener('click', () => {
+    lb.classList.remove('active');
+    document.body.style.overflow = '';
+  });
+  lb.addEventListener('click', (e) => {
+    if (e.target === lb) { lb.classList.remove('active'); document.body.style.overflow = ''; }
+  });
+
+  document.getElementById('lb-prev').addEventListener('click', () => {
+    currentIdx = (currentIdx - 1 + visibleItems.length) % visibleItems.length;
+    openLightbox(currentIdx);
+  });
+  document.getElementById('lb-next').addEventListener('click', () => {
+    currentIdx = (currentIdx + 1) % visibleItems.length;
+    openLightbox(currentIdx);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!lb.classList.contains('active')) return;
+    if (e.key === 'Escape') { lb.classList.remove('active'); document.body.style.overflow = ''; }
+    if (e.key === 'ArrowLeft') { currentIdx = (currentIdx - 1 + visibleItems.length) % visibleItems.length; openLightbox(currentIdx); }
+    if (e.key === 'ArrowRight') { currentIdx = (currentIdx + 1) % visibleItems.length; openLightbox(currentIdx); }
+  });
+</script>
+</body>
+</html>
